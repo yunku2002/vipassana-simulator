@@ -58,7 +58,7 @@ const _SPIRAL_BEARING := deg_to_rad(73.0)
 @export var drag_radius : float
 
 @onready var _field: Control = $Margin/Body/Field
-@onready var _figure: BreathingFigure = $Margin/Body/Field/FigureSlot/BreathingFigure
+@onready var _figure: BreathingFigure = $Margin/Body/Field/BreathingFigure
 
 var _rings_root: Control
 var _layer: _SparkLayer
@@ -109,6 +109,9 @@ class _SparkLayer extends Control:
 
 func _ready() -> void:
 	_figure.get_rig().show_chevrons = false
+	# Compensate for the difference between BoneNavel's position and rest transform.
+	var navel := _figure.get_node("RigRoot/Skeleton/BoneNavel") as Bone2D
+	_figure.get_rig().position.y = (navel.rest.origin.y - navel.position.y) * _figure.rig_display_scale
 	_radius = aura_start_radius
 	_drawn_radius = aura_start_radius
 	_build_visuals()
